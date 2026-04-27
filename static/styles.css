@@ -1,0 +1,383 @@
+:root {
+  --bg: #f4f7fb;
+  --card: #ffffff;
+  --text: #14233c;
+  --muted: #5e6f8f;
+  --brand: #0f62fe;
+  --brand-weak: #e8f0ff;
+  --line: #dfe7f3;
+  --up: #d7263d;
+  --down: #1f9d55;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: radial-gradient(circle at right top, #edf4ff 0%, var(--bg) 45%, #f9fbff 100%);
+  color: var(--text);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+.top-bar {
+  padding: 20px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  background: linear-gradient(120deg, #ffffff 0%, #eef4ff 100%);
+  border-bottom: 1px solid var(--line);
+}
+
+.top-bar h1 {
+  font-size: 24px;
+  margin-bottom: 6px;
+}
+
+.top-bar p {
+  color: var(--muted);
+}
+
+.user-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.layout {
+  padding: 18px 24px 28px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 8px 20px rgba(18, 53, 107, 0.06);
+}
+
+.auth-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+form {
+  display: grid;
+  gap: 8px;
+}
+
+label {
+  display: grid;
+  gap: 4px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+input,
+select,
+button {
+  border-radius: 8px;
+  border: 1px solid #c6d3ea;
+  font-size: 14px;
+  padding: 8px 10px;
+}
+
+button {
+  color: #fff;
+  border: none;
+  background: var(--brand);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  filter: brightness(1.05);
+}
+
+.secondary-btn {
+  background: #106f4c;
+}
+
+.ghost-btn {
+  color: var(--brand);
+  background: var(--brand-weak);
+  border: 1px solid #b9ceff;
+}
+
+.hint {
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+.filter-row {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(100px, 1fr));
+  gap: 8px;
+  align-items: end;
+}
+
+.search-group {
+  grid-column: span 2;
+}
+
+.table-wrap {
+  margin-top: 12px;
+  width: 100%;
+  overflow-x: auto;
+}
+
+.table-wrap.short {
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 860px;
+}
+
+th,
+td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  font-size: 13px;
+}
+
+th {
+  background: #f6f9ff;
+  color: #213457;
+  position: sticky;
+  top: 0;
+}
+
+.empty {
+  background: #f5f9ff;
+  border: 1px dashed #afc8f2;
+  padding: 10px;
+  margin-top: 12px;
+  border-radius: 10px;
+  color: #3d5d8b;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(120px, 1fr));
+  gap: 8px 12px;
+}
+
+.selected-funds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 15px 0;
+  min-height: 32px;
+}
+
+.tag {
+  background: #e0eafc;
+  color: #0f62fe;
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-size: 13px;
+  border: 1px solid #0f62fe;
+}
+
+.hidden {
+  display: none;
+}
+
+.news-list {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  color: #2b436d;
+}
+
+.up {
+  color: var(--up);
+}
+
+.down {
+  color: var(--down);
+}
+
+canvas {
+  margin-top: 10px;
+  width: 100%;
+  max-width: 100%;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+@media (max-width: 1100px) {
+  .filter-row {
+    grid-template-columns: repeat(2, minmax(100px, 1fr));
+  }
+
+  .search-group {
+    grid-column: span 2;
+  }
+
+  .auth-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .top-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* 让表格变成一个固定高度的可滚动窗口 */
+.table-wrap {
+  max-height: 500px;  /* 你可以根据喜好调整高度 */
+  overflow-y: auto;   /* 出现上下滚动条 */
+  border-bottom: 1px solid #dfe7f3;
+}
+
+/* 固定表头，滚动时表头不下沉 */
+.table-wrap th {
+  position: sticky;
+  top: 0;
+  background-color: #f4f7f6; /* 表头背景色，防止透明看到文字 */
+  z-index: 10;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+/* 分页控件的排版样式 */
+.pagination-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 20px;
+  font-size: 14px;
+  color: #5e6f8f;
+}
+
+.pagination-controls button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pagination-controls select {
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: 1px solid #dfe7f3;
+  outline: none;
+}
+
+/* 弹窗遮罩层（屏幕变暗） */
+.modal-overlay {
+  display: none; /* 默认隐藏 */
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  overflow-y: auto;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+/* 弹窗激活时的状态 */
+.modal-overlay.active {
+  display: flex;
+}
+
+/* 弹窗核心白底卡片 */
+.modal-content {
+  background: #fff;
+  border-radius: 12px;
+  padding: 30px;
+  width: 100%;
+  position: relative;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  animation: modalFadeIn 0.3s ease-out forwards;
+}
+
+/* 针对详情弹窗放宽尺寸 */
+.detail-modal-content {
+  max-width: 1200px;
+  min-height: 80vh;
+}
+
+/* 针对登录弹窗限制宽度 */
+.auth-card.modal-content {
+  max-width: 600px;
+}
+
+/* 关闭按钮 (右上角的X) */
+.modal-close {
+  position: absolute;
+  top: 15px; right: 20px;
+  font-size: 28px;
+  background: none; border: none;
+  color: #a0aec0; cursor: pointer;
+  transition: 0.2s;
+}
+.modal-close:hover { color: #d7263d; }
+
+/* 弹窗滑出动画 */
+@keyframes modalFadeIn {
+  from { transform: translateY(-30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* 全屏登录背景 */
+.full-page-auth {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(135deg, #0f62fe 0%, #002d9c 100%); /* 深蓝色渐变 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.auth-box {
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    width: 90%;
+    max-width: 800px;
+    text-align: center;
+}
+
+.auth-box h1 { color: #161616; margin-bottom: 10px; }
+.welcome-text { color: #525252; margin-bottom: 30px; }
+
+.auth-grid {
+    display: grid;
+    grid-template-columns: 1fr 1px 1fr; /* 中间一条线 */
+    gap: 40px;
+}
+
+.auth-divider { background: #e0e0e0; height: 100%; }
+
+.input-group { text-align: left; margin-bottom: 15px; }
+.input-group label { display: block; margin-bottom: 5px; font-weight: bold; font-size: 14px; }
+.input-group input { width: 100%; padding: 10px; border: 1px solid #dde1e6; border-radius: 4px; }
+
+.auth-msg { margin-top: 20px; font-weight: bold; }

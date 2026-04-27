@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>基金数据分析可视化系统</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div id="authPage" class="full-page-auth">
+        <div class="auth-box">
+            <h1>基金数据分析可视化系统</h1>
+            <p class="welcome-text">金融大数据课程设计 - 请先登录以访问系统</p>
+            <div class="auth-grid">
+                <form id="loginForm">
+                    <h2>用户登录</h2>
+                    <div class="input-group"><label>用户名</label><input id="loginUsername" required /></div>
+                    <div class="input-group"><label>密码</label><input id="loginPassword" type="password" required /></div>
+                    <button type="submit" class="primary-btn">登录系统</button>
+                </form>
+                <div class="auth-divider"></div>
+                <form id="registerForm">
+                    <h2>新用户注册</h2>
+                    <div class="input-group"><label>用户名</label><input id="registerUsername" required /></div>
+                    <div class="input-group"><label>密码</label><input id="registerPassword" type="password" required /></div>
+                    <button type="submit" class="secondary-btn">提交注册</button>
+                </form>
+            </div>
+            <p id="authMessage" class="auth-msg"></p>
+        </div>
+    </div>
+
+    <div id="mainApp" style="display: none;">
+        <header class="top-bar">
+            <div>
+                <h1>基金数据分析可视化系统</h1>
+                <p>数据监控中心已就绪</p>
+            </div>
+            <div class="user-status">
+                <span id="currentUser"></span>
+                <button id="logoutBtn" class="ghost-btn">退出系统</button>
+            </div>
+        </header>
+
+        <main class="layout">
+            <section class="card">
+                <h2>基金对比选择</h2>
+                <p class="hint">在上方列表中勾选基金（最多6只）</p>
+                <div id="selectedFunds" class="selected-funds"></div>
+                <button id="compareBtn" class="primary-btn">开始对比分析</button>
+                <h2>基金筛选与搜索</h2>
+                <div class="filter-row">
+                    <label>类型<select id="typeFilter"><option value="">全部</option></select></label>
+                    <label>主题<select id="themeFilter"><option value="">全部</option></select></label>
+                    <label>业绩<select id="perfField"><option value="performance_1y">近1年</option></select></label>
+                    <label>最低收益<input id="perfMin" type="number" value="-100" /></label>
+                    <label class="search-group">搜索<input id="keywordInput" placeholder="代码/名称" /></label>
+                    <button id="searchBtn">查询</button>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>对比</th><th>代码</th><th>名称</th><th>类型</th><th>主题</th><th>净值</th><th>估值</th><th>近1年%</th><th>操作</th></tr></thead>
+                        <tbody id="fundTableBody"></tbody>
+                    </table>
+                </div>
+                <div class="pagination-controls">
+                    <button id="prevPageBtn" class="ghost-btn">上一页</button>
+                    <span id="pageInfo"></span>
+                    <button id="nextPageBtn" class="ghost-btn">下一页</button>
+                    <select id="pageSizeSelect"><option value="20">20条/页</option><option value="50">50条/页</option></select>
+                </div>
+            </section>
+
+
+
+            <section id="adminPanel" class="card hidden">
+                <h2>管理员工具</h2>
+                <button id="startCrawlerBtn" class="primary-btn">启动数据抓取</button>
+                <p id="crawlerMessage" class="hint"></p>
+
+                <h3>任务执行记录</h3>
+                <div class="table-wrap short">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>任务ID</th>
+                                <th>状态</th>
+                                <th>开始时间</th>
+                                <th>信息</th>
+                            </tr>
+                        </thead>
+                        <tbody id="jobTableBody"></tbody>
+                    </table>
+                </div>
+
+                <div style="display: none;">
+                    <tbody id="quoteTableBody"></tbody>
+                    <ul id="newsList"></ul>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="detailModal" class="modal-overlay">
+        <div class="modal-content detail-modal-content">
+            <button class="modal-close" id="closeDetailBtn">&times;</button>
+            <h2>基金详细数据</h2>
+            <div id="fundDetailBox"></div>
+            <h3>累计收益趋势</h3>
+            <canvas id="trendCanvas" width="900" height="260"></canvas>
+            <h3>历史净值明细</h3>
+            <div class="table-wrap short">
+                <table><thead><tr><th>日期</th><th>单位净值</th><th>日涨跌%</th></tr></thead>
+                <tbody id="historyTableBody"></tbody></table>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="compareModal" class="modal-overlay">
+      <div class="modal-content detail-modal-content">
+        <button class="modal-close" id="closeCompareBtn">&times;</button>
+        <h2>多基金对比分析</h2>
+
+
+        <div class="table-wrap short">
+          <table>
+            <thead>
+              <tr>
+                <th>代码</th><th>名称</th><th>类型</th><th>主题</th><th>公司</th>
+                <th>近1月%</th><th>近3月%</th><th>近6月%</th><th>近1年%</th>
+              </tr>
+            </thead>
+            <tbody id="compareTableBody"></tbody>
+          </table>
+        </div>
+
+        <h3>收益走势对比曲线</h3>
+        <canvas id="compareCanvas" width="900" height="350"></canvas>
+      </div>
+    </div>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
